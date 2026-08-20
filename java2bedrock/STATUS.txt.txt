@@ -1,0 +1,52 @@
+Java2Bedrock — Current Status
+
+Goal:
+Build a commercial-quality Java ↔ Bedrock translation bridge.
+
+Current Phase:
+☑ Tooling pipeline complete
+☑ Registry generation complete
+☑ Mapping generation complete
+☑ Translator framework started
+☐ Begin real runtime development
+
+TODO
+
+High Priority
+☐ Build runtime server
+☐ Build Java test client (bot)
+☐ Implement runtime session management
+☐ Create packet receive/send pipeline
+☐ Connect handler registry to runtime
+☐ Create packet parser
+☐ Create packet serializer
+☐ Implement protocol state handling (Handshake → Status → Login → Play)
+
+Networking
+☐ Java TCP listener
+☐ Client connection manager
+☐ Packet framing
+☐ Compression support
+☐ Encryption/auth support (later)
+
+Translation
+☐ Movement
+☐ Chat
+☐ Block break
+☐ Block place
+☐ Inventory
+☐ Chunks
+☐ Entities
+
+Bridge
+☐ Connect runtime to Bedrock server
+☐ Translate Java → Bedrock packets
+☐ Translate Bedrock → Java packets
+☐ Session synchronization
+
+Later
+☐ Automatic version support
+☐ Automatic addon support
+☐ Plugin API
+☐ Performance optimizations
+☐ Full production bridge

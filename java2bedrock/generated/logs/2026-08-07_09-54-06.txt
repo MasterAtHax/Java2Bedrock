@@ -1,0 +1,42 @@
+[09:54:06] Logging started
+[09:54:06] 
+[09:54:06] ==============================
+[09:54:06]       Java2Bedrock Runtime
+[09:54:06] ==============================
+[09:54:06] 
+[09:54:06] Java listener started on 0.0.0.0:25565
+[09:54:12] 
+[09:54:12] ========================================
+[09:54:12]  Session #1
+[09:54:12]  Client: 127.0.0.1:62490
+[09:54:12] ========================================
+[09:54:12] 
+[09:54:12] Active sessions: 1
+[09:54:12] [Session #1] Session started
+[09:54:12] [Session #1] Java packet received
+[09:54:12] [Session #1] ID: 0
+[09:54:12] [Session #1] ========== HANDSHAKE ==========
+[09:54:12] [Session #1] Protocol: 772
+[09:54:12] [Session #1] Address: localhost
+[09:54:12] [Session #1] Port: 25565
+[09:54:12] [Session #1] Next state: 2
+[09:54:12] [Session #1] ===============================
+[09:54:12] [Session #1] Switching to LOGIN state
+[09:54:12] [Session #1] Java packet received
+[09:54:12] [Session #1] ID: 0
+[09:54:12] [Session #1] Login packet: 0
+[09:54:12] [Session #1] Received Login Start
+[09:54:12] [Session #1] Player: hoia
+[09:54:12] [Session #1] Sending Login Success...
+[09:54:12] [Session #1] Login Success sent.
+[09:54:12] [Session #1] Java packet received
+[09:54:12] [Session #1] ID: 3
+[09:54:12] [Session #1] Login packet: 3
+[09:54:12] [Session #1] Login Acknowledged received
+[09:54:12] [Session #1] Switching to CONFIGURATION state
+[09:54:33] [Session #1] Socket error: Connection closed while reading VarInt
+[09:54:33] [Session #1] Session closed
+[09:54:33] Active sessions: 0
+[09:56:31] 
+[09:56:31] Stopping Java2Bedrock...
+[09:56:31] Runtime stopped.

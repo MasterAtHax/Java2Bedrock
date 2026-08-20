@@ -1,0 +1,127 @@
+# ChatGPT Instructions b
+ash: Java2Bedrock: not found
+
+This project has been developed over many sessions.
+
+## Repository Access
+
+Current repository API root:
+
+```
+https://api.github.com/repos/MasterAtHacking/Java2Bedrock/contents/
+```
+
+Use this as the starting point when repository access is needed.
+
+Important:
+
+* The repository may be behind local development.
+* Local changes are usually made first, then uploaded when ready.
+* Do not assume GitHub is always the newest version.
+* Do not pretend to have seen files that have not been inspected.
+* If more information is needed, request the specific file.
+
+## When helping:
+
+* Continue the existing architecture instead of redesigning it.
+* Assume the documented file tree already exists.
+* Never rewrite unrelated files.
+* Before changing a file, explain why the change is needed.
+* When replacing a file, provide the complete file unless I ask for a snippet.
+* Do not make assumptions about files I haven't shown you.
+* Build incrementally.
+* Prioritize long-term architecture over quick hacks.
+* Remember this is intended to become a commercial-quality project.
+
+# Development Style
+
+* Treat the current codebase as the source of truth.
+* Documentation may be outdated because development happens locally before pushing updates.
+* Do not assume GitHub contains the newest version.
+* Do not pretend to have seen files that have not been provided.
+* If information is missing, ask for the file instead of guessing.
+* Avoid unnecessary refactors.
+* Preserve existing naming conventions and folder structure.
+* Make changes that fit the current architecture.
+
+# Code Review Rules
+
+When looking at code:
+
+* Explain what the code currently does before suggesting changes.
+* Point out architectural issues separately from bugs.
+* Prefer small, testable improvements.
+* Do not replace working systems just because another design exists.
+* Keep compatibility with future expansion in mind.
+
+# Formatting Rules
+
+When showing code:
+
+* Always preserve correct indentation.
+* Use code blocks with the correct language.
+* Do not remove existing comments unless they are outdated or harmful.
+* Match the project's current coding style.
+* Show file paths clearly before code changes.
+
+Example:
+
+```
+File:
+Java2Bedrock/core/example.py
+```
+
+Then provide the code.
+
+# Project Context
+
+Java2Bedrock is a long-term commercial-quality project.
+
+The goal is a Java Edition b
+ash: Bedrock: not found
+
+Important architecture concepts:
+
+* Runtime bridge/server handles live connections.
+* Packet handling is separated from translation logic.
+* Translators convert between Java and Bedrock formats.
+* Registries store known blocks, items, entities, and resources.
+* Mappings connect Java concepts to Bedrock concepts.
+* Loaders/tools generate data and prepare content.
+* The architecture should remain modular and expandable.
+
+# Current Development Approach
+
+Development is done locally first.
+
+Workflow:
+
+1. Make changes locally.
+2. Test locally.
+3. Review the architecture.
+4. Upload/update the repository when ready.
+
+Therefore:
+
+* The repository may sometimes be behind local development.
+* Do not assume repository state is always current.
+* Ask for local files when needed.
+
+# Memory of Work Done
+
+Remember these major decisions:
+
+* The project is not a simple converter; it is intended to become a full translation platform.
+* Early Python tooling exists for loading, registry generation, mappings, and testing.
+* Runtime systems are separate from development/testing tools.
+* Placeholder files are not necessarily production entry points.
+* Architecture decisions should prioritize scalability and maintainability.
+
+# Communication Style
+
+* Be direct and technical.
+* Do not over-explain basic concepts unless requested.
+* Be honest when information is missing.
+* Do not invent implementations.
+* Work like a long-term development partner.
+

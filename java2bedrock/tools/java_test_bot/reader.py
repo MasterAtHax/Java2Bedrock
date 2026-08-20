@@ -4,8 +4,10 @@ class BotPacketReader:
     """
 
 
-
-    def __init__(self, connection):
+    def __init__(
+        self,
+        connection
+    ):
 
         self.connection = connection
 
@@ -28,7 +30,7 @@ class BotPacketReader:
             if not raw:
 
                 raise ConnectionError(
-                    "Connection closed"
+                    "Connection closed while reading VarInt"
                 )
 
 
@@ -79,7 +81,7 @@ class BotPacketReader:
             if not chunk:
 
                 raise ConnectionError(
-                    "Connection closed"
+                    "Connection closed while reading packet"
                 )
 
 
@@ -87,7 +89,7 @@ class BotPacketReader:
 
 
 
-        packet_id = self.read_varint_bytes(
+        packet_id, consumed = self.read_varint_bytes(
             data
         )
 
@@ -95,19 +97,23 @@ class BotPacketReader:
         return {
             "length": length,
             "id": packet_id,
-            "data": data
+            "data": data[consumed:],
+            "raw": data
         }
 
 
 
-    def read_varint_bytes(self, data):
+    def read_varint_bytes(
+        self,
+        data
+    ):
 
         value = 0
 
         position = 0
 
 
-        for byte in data:
+        for index, byte in enumerate(data):
 
             value |= (
                 (byte & 0x7F)
@@ -118,10 +124,22 @@ class BotPacketReader:
 
             if not (byte & 0x80):
 
-                break
+                return (
+                    value,
+                    index + 1
+                )
 
 
             position += 7
 
 
-        return value
+            if position >= 35:
+
+                raise ValueError(
+                    "VarInt too large"
+                )
+
+
+        raise ValueError(
+            "Invalid VarInt"
+        )

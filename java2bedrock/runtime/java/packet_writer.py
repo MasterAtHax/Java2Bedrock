@@ -89,6 +89,16 @@ class PacketWriter:
             payload
         )
 
+
+
+    def send_finish_configuration(self):
+
+        self.send_packet(
+            0x03
+        )
+
+
+
     def send_join_game(self):
 
         payload = b""
