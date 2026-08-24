@@ -1,5 +1,6 @@
 ├── PROJECT_CONTEXT.md
 ├── ROADMAP.md
+├── STATUS.txt.txt
 ├── bridge.py
 ├── core
 │   ├── __init__.py
@@ -40,7 +41,6 @@
 │   │       │   └── blockstate_generator.cpython-39.pyc
 │   │       └── blockstate_generator.py
 │   ├── handler_registry.py
-│   ├── loade
 │   ├── loaders
 │   │   ├── __pycache__
 │   │   │   ├── addon_loader.cpython-39.pyc
@@ -180,14 +180,9 @@
 │   │                       ├── Stone.java
 │   │                       └── TestBlock.java
 │   ├── logs
-│   │   ├── 2026-08-01_10-09-24.txt
-│   │   ├── 2026-08-01_10-17-46.txt
-│   │   ├── 2026-08-01_10-27-23.txt
-│   │   ├── 2026-08-01_10-34-20.txt
-│   │   ├── 2026-08-01_10-38-06.txt
-│   │   ├── 2026-08-01_11-49-05.txt
-│   │   ├── 2026-08-01_11-54-51.txt
-│   │   └── 2026-08-01_12-16-51.txt
+│   │   ├── 2026-08-07_09-43-32.txt
+│   │   ├── 2026-08-07_09-54-06.txt
+│   │   └── 2026-08-22_04-59-16.txt
 │   ├── mappings
 │   │   ├── block_mappings.json
 │   │   └── resource_mappings.json
@@ -221,28 +216,6 @@
 │   │   ├── __init__.py
 │   │   ├── client.py
 │   │   ├── packet_reader.py
-│   │   └── packet_writer.py
-│   ├── java
-│   │   ├── __init__.py
-│   │   ├── __pycache__
-│   │   │   ├── __init__.cpython-39.pyc
-│   │   │   ├── configuration.cpython-39.pyc
-│   │   │   ├── connection.cpython-39.pyc
-│   │   │   ├── handshake.cpython-39.pyc
-│   │   │   ├── listener.cpython-39.pyc
-│   │   │   ├── login.cpython-39.pyc
-│   │   │   ├── packet_reader.cpython-39.pyc
-│   │   │   ├── packet_writer.cpython-39.pyc
-│   │   │   ├── protocol.cpython-39.pyc
-│   │   │   └── test_client.cpython-39.pyc
-│   │   ├── configuration.py
-│   │   ├── connection.py
-│   │   ├── handshake.py
-│   │   ├── listener.py
-│   │   ├── login.py
-│   │   ├── packet_reader.py
-│   │   ├── packet_writer.py
-│   │   ├── protocol.py
 │   │   └── test_client.py
 │   ├── packet_adapter.py
 │   ├── packet_pipeline.py
@@ -251,6 +224,15 @@
 │   ├── session_manager.py
 │   └── state.py
 ├── test.py
+├── tools
+│   └── java_test_bot
+│       ├── __pycache__
+│       │   ├── bot.cpython-39.pyc
+│       │   ├── packets.cpython-39.pyc
+│       │   └── reader.cpython-39.pyc
+│       ├── bot.py
+│       ├── packets.py
+│       └── reader.py
 └── translator.py
 
-46 directories, 209 files
+49 directories, 218 files
