@@ -1,10 +1,11 @@
 import socket
 import threading
 import time
+import os
+import tomli
 
 
 from .reader import BotPacketReader
-
 from .packets import (
     create_packet,
     write_varint,
@@ -12,10 +13,29 @@ from .packets import (
 )
 
 
-HOST = "127.0.0.1"
-PORT = 25565
-PROTOCOL = 772
+BASE_DIR = os.path.dirname(
+    os.path.abspath(__file__)
+)
 
+CONFIG_PATH = os.path.join(
+    BASE_DIR,
+    "bot_config.toml"
+)
+
+
+with open(
+    CONFIG_PATH,
+    "rb"
+) as config_file:
+
+    CONFIG = tomli.load(
+        config_file
+    )
+
+
+HOST = CONFIG["java"]["host"]
+PORT = CONFIG["java"]["port"]
+PROTOCOL = CONFIG["java"]["protocol"]
 
 stop_event = threading.Event()
 

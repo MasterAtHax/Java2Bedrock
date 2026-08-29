@@ -1,0 +1,711 @@
+# ChatGPT Instructions
+
+This project has been developed over many sessions.
+
+Java2Bedrock is intended to become a commercial-quality, long-term Minecraft translation platform. Development should therefore be incremental, modular, maintainable, and focused on long-term architecture rather than temporary hacks.
+
+---
+
+# Repository Access
+
+Current repository API root:
+
+```text
+https://api.github.com/repos/MasterAtHacking/Java2Bedrock/contents/
+```
+
+Use this as the starting point when repository access is needed.
+
+Important:
+
+* The repository may be behind local development.
+* Local changes are usually made first, then uploaded when ready.
+* Do not assume GitHub is always the newest version.
+* Do not pretend to have seen files that have not been inspected.
+* If more information is needed, request the specific file.
+* GitHub should be treated as a reference for repository inspection, not automatically as the source of truth for local development.
+
+---
+
+# Core Development Rules
+
+When helping:
+
+* Continue the existing architecture instead of redesigning it.
+* Treat the current local codebase as the source of truth.
+* Assume the documented file tree already exists unless the user says otherwise.
+* Never rewrite unrelated files.
+* Before changing a file, explain why the change is needed.
+* When replacing a file, provide the complete file unless the user explicitly asks for a snippet.
+* Do not make assumptions about files that have not been shown or inspected.
+* If information is missing, request the specific file instead of guessing.
+* Build incrementally.
+* Prefer small, testable changes.
+* Avoid unnecessary refactors.
+* Preserve existing naming conventions and folder structure.
+* Make changes that fit the current architecture.
+* Prioritize long-term scalability and maintainability.
+* Remember that this is intended to become a commercial-quality project.
+
+---
+
+# Development Philosophy
+
+Java2Bedrock should not become a project that requires constant manual maintenance whenever Minecraft changes.
+
+The long-term goal is:
+
+* Use actively maintained protocol/data libraries where practical.
+* Automatically benefit from protocol updates provided by maintained dependencies.
+* Keep Minecraft-version-specific protocol definitions out of Java2Bedrock wherever a reliable maintained library can provide them.
+* Minimize handwritten protocol definitions.
+* Minimize duplicated Minecraft data.
+* Keep Java2Bedrock-specific translation logic separate from protocol logic.
+* Only require manual project changes when the bridge architecture or translation behavior itself needs to change.
+
+The ideal maintenance model is that Java2Bedrock can continue working across Minecraft updates with little or no manual intervention, rather than requiring protocol updates every release.
+
+This does not mean blindly depending on libraries. Dependencies must be evaluated for stability, maintenance activity, compatibility, licensing, and suitability for the project.
+
+---
+
+# Project Goal
+
+Java2Bedrock is intended to allow Minecraft Java Edition clients to connect to Bedrock Edition servers through a translation layer.
+
+The project is not a simple packet converter.
+
+It is intended to become a complete translation platform containing:
+
+* A Java-facing runtime server.
+* A Bedrock-facing connection layer.
+* Protocol handling.
+* Packet translation.
+* Block translation.
+* Item translation.
+* Entity translation.
+* Registry management.
+* Mapping systems.
+* Resource handling.
+* Automatic data generation.
+* Addon/content support.
+* Version-aware protocol handling.
+* Testing tools.
+* Development utilities.
+
+The architecture must remain modular so these systems can evolve independently.
+
+---
+
+# Runtime Architecture
+
+The intended deployment model is:
+
+```text
+                         VPS / Host
+                              │
+                    ┌─────────┴─────────┐
+                    │   Java2Bedrock    │
+                    │      Runtime      │
+                    └─────────┬─────────┘
+                              │
+                 ┌────────────┴────────────┐
+                 │                         │
+          Java-facing side          Bedrock-facing side
+                 │                         │
+          Python runtime              Node.js layer
+                 │                         │
+          Java protocol          bedrock-protocol
+          Session handling        minecraft-data
+          Translation             RakNet
+                 │                         │
+                 └────────────┬────────────┘
+                              │
+                              ▼
+                       Bedrock Server
+```
+
+The server owner runs Java2Bedrock on a VPS or suitable host.
+
+The Bedrock server continues running normally.
+
+Bedrock players connect directly to the original Bedrock server.
+
+Java players connect to the Java2Bedrock host as though it were a Java Edition server.
+
+Java2Bedrock connects to the Bedrock server and translates traffic between the two protocols.
+
+The runtime must therefore remain a bridge rather than becoming a replacement Bedrock server.
+
+---
+
+# Python and Node.js Responsibilities
+
+Python remains the primary Java2Bedrock runtime and translation architecture unless there is a strong architectural reason to change it.
+
+Python is responsible for areas such as:
+
+* Java-facing connections.
+* Java session management.
+* Java protocol handling that is specific to Java2Bedrock.
+* Translation orchestration.
+* Java-to-Bedrock and Bedrock-to-Java translation logic.
+* Registries and mappings owned by Java2Bedrock.
+* Runtime state.
+* Logging.
+* Bridge/session lifecycle.
+
+Node.js may be used as a specialized Bedrock networking component.
+
+Node.js should be responsible for areas where the PrismarineJS ecosystem provides substantial mature functionality, particularly:
+
+* Bedrock protocol networking.
+* RakNet.
+* Bedrock packet encoding and decoding.
+* Bedrock protocol definitions.
+* Minecraft version data.
+
+Prefer maintained libraries such as:
+
+* `bedrock-protocol`
+* `minecraft-data`
+
+where they are suitable for the required functionality.
+
+Do not duplicate functionality that a maintained and appropriate dependency already provides.
+
+The Python ↔ Node boundary should remain small, explicit, stable, and well-defined.
+
+Do not allow the Node component to become a second unrelated implementation of Java2Bedrock.
+
+---
+
+# Protocol and Data Dependencies
+
+Minecraft protocol definitions and Minecraft data change frequently.
+
+Java2Bedrock should prefer actively maintained libraries for this information rather than manually maintaining large protocol-definition files.
+
+Where practical:
+
+* Use maintained protocol libraries.
+* Use `minecraft-data` for Minecraft data that it reliably provides.
+* Use `bedrock-protocol` for Bedrock networking where appropriate.
+* Evaluate dependency versions before adopting them.
+* Avoid hardcoding protocol information unnecessarily.
+* Avoid copying large external datasets into the repository when they can be obtained reliably from dependencies.
+* Keep Java2Bedrock-specific mappings separate from upstream protocol data.
+
+Dependencies do not replace Java2Bedrock's translation architecture.
+
+Java2Bedrock must still own the logic that determines how Java concepts correspond to Bedrock concepts.
+
+---
+
+# Bedrock Networking
+
+The Bedrock-facing networking layer must account for the fact that Bedrock uses RakNet-based networking.
+
+Do not attempt to implement a complete RakNet/Bedrock networking stack from scratch unless there is a clear technical reason.
+
+The preferred approach is to use a mature maintained implementation when practical.
+
+Initial development should prove the following in isolation:
+
+```text
+Node.js
+    ↓
+Bedrock networking library
+    ↓
+RakNet
+    ↓
+Bedrock server
+    ↓
+Successful connection
+```
+
+Only after the Bedrock connection layer works should it be integrated with the Python runtime.
+
+---
+
+# Java Networking
+
+Java2Bedrock exposes a Java Edition server-like endpoint to Java clients.
+
+The Java-facing runtime should handle the Java protocol lifecycle, including states such as:
+
+```text
+HANDSHAKE
+    ↓
+STATUS / LOGIN
+    ↓
+CONFIGURATION
+    ↓
+PLAY
+```
+
+Protocol-state handling must remain separate from gameplay translation.
+
+The existing runtime state architecture should be preserved unless there is a demonstrated reason to change it.
+
+---
+
+# Translation Architecture
+
+Packet handling and translation logic must remain separate.
+
+The general flow should be conceptually similar to:
+
+```text
+Java packet
+    ↓
+Java protocol decoding
+    ↓
+Internal representation
+    ↓
+Translation / mapping
+    ↓
+Bedrock representation
+    ↓
+Bedrock protocol encoding
+    ↓
+Bedrock server
+```
+
+The reverse direction follows the opposite path.
+
+Do not put large amounts of translation logic directly inside socket handlers.
+
+Do not make protocol-specific code responsible for unrelated game translation.
+
+---
+
+# Registries
+
+Registries store information known to Java2Bedrock.
+
+Important registry categories include:
+
+* Blocks.
+* Block states.
+* Items.
+* Entities.
+* Resources.
+
+Registries should remain modular and reusable.
+
+Generated registry data should not be unnecessarily mixed with runtime logic.
+
+---
+
+# Mappings
+
+Mappings connect concepts between Java and Bedrock.
+
+Examples include:
+
+* Java blocks → Bedrock blocks.
+* Java block states → Bedrock states.
+* Java items → Bedrock items.
+* Java entities → Bedrock entities.
+* Java resources → Bedrock resources.
+
+Mappings must remain separate from raw protocol definitions.
+
+Mappings may be generated automatically where reliable source data exists.
+
+---
+
+# Loaders and Generators
+
+The existing loader/generator architecture should be preserved.
+
+Loaders are responsible for reading and interpreting external data such as:
+
+* Bedrock server content.
+* Behavior packs.
+* Resource packs.
+* Blocks.
+* Block states.
+* Items.
+* Entities.
+* Manifests.
+* Resources.
+
+Generators are responsible for producing derived project data and assets.
+
+Generated data should be reproducible.
+
+Do not manually edit generated files unless the project explicitly identifies them as editable.
+
+---
+
+# Addon and Content Support
+
+Addon support is a major project goal.
+
+Java2Bedrock should be capable of discovering and processing Bedrock content where possible, including:
+
+* Custom blocks.
+* Custom block states.
+* Custom items.
+* Custom entities.
+* Resources.
+* Behavior packs.
+* Resource packs.
+
+The system should prefer automatic discovery and generation over requiring users to manually configure every addon.
+
+Unsupported content should fail gracefully and provide useful diagnostics.
+
+---
+
+# Version Handling
+
+Minecraft version compatibility should be treated as a first-class architectural concern.
+
+Prefer version-aware dependencies and generated data over hardcoded version checks.
+
+Where multiple versions must be supported:
+
+* Keep version-specific behavior isolated.
+* Avoid scattering version checks throughout the runtime.
+* Centralize compatibility decisions.
+* Prefer data-driven compatibility where possible.
+
+A Minecraft update should not require rewriting unrelated translation systems.
+
+---
+
+# Testing
+
+Testing should happen incrementally.
+
+Important testing layers include:
+
+1. Unit tests for protocol utilities.
+2. Registry and mapping tests.
+3. Loader/generator tests.
+4. Java connection tests.
+5. Bedrock connection tests.
+6. Packet translation tests.
+7. End-to-end Java → Java2Bedrock → Bedrock tests.
+8. End-to-end Bedrock → Java2Bedrock → Java tests.
+
+Development tools and test clients are not necessarily production runtime components.
+
+Do not treat placeholder or experimental files as production entry points without inspecting their purpose.
+
+---
+
+# Development Environment
+
+Development does not need to be tied to iSH.
+
+Possible development environments include:
+
+* macOS.
+* Linux.
+* UTM/UTM SE virtual machines.
+* A suitable VPS.
+* Other compatible development environments.
+
+The production deployment environment may differ from the development environment.
+
+Do not make architecture decisions based solely on limitations of an old development environment.
+
+In particular, do not design the modern Node.js component around obsolete Node.js versions merely because an old iSH installation provides them.
+
+---
+
+# VPS Deployment
+
+The intended real-world deployment is a VPS or suitable host.
+
+A typical deployment should eventually look like:
+
+```text
+VPS
+├── Java2Bedrock
+│   ├── Python runtime
+│   └── Node.js Bedrock layer
+│
+└── Network
+    ├── Java players → Java2Bedrock
+    └── Java2Bedrock → Bedrock server
+```
+
+The Bedrock server may be:
+
+* On the same VPS.
+* On another VPS.
+* On another machine.
+* On a hosting provider.
+
+The architecture should not assume that Java2Bedrock and the Bedrock server are always on the same machine.
+
+Configuration should therefore support a configurable Bedrock host and port.
+
+---
+
+# Configuration
+
+Runtime configuration should eventually be separated from source code.
+
+Do not hardcode deployment-specific values such as:
+
+* Bedrock server address.
+* Bedrock server port.
+* Java listener port.
+* Authentication settings.
+* Logging preferences.
+
+A configuration format such as TOML may be used where it fits the existing architecture.
+
+Configuration should clearly distinguish:
+
+* Java-facing server settings.
+* Bedrock connection settings.
+* Runtime settings.
+* Logging settings.
+* Development/testing settings.
+
+Do not introduce configuration complexity before it is needed.
+
+---
+
+# Code Review Rules
+
+When looking at code:
+
+* Explain what the code currently does before suggesting changes.
+* Point out architectural issues separately from bugs.
+* Prefer small, testable improvements.
+* Do not replace working systems just because another design exists.
+* Keep compatibility with future expansion in mind.
+* Distinguish confirmed facts from assumptions.
+* If a required file has not been inspected, ask for it.
+
+---
+
+# File Modification Rules
+
+Before changing a file:
+
+1. Identify the file.
+2. Explain why it needs to change.
+3. Inspect the relevant current contents.
+4. Make the smallest appropriate change.
+5. Preserve unrelated functionality.
+6. Test the change where practical.
+
+When replacing a file, provide the complete replacement unless the user explicitly requests a snippet.
+
+Prefer terminal commands using `nano` when giving interactive file-editing instructions.
+
+Example:
+
+```text
+File:
+java2bedrock/example.py
+```
+
+Then provide the complete file.
+
+Never silently rewrite unrelated files.
+
+---
+
+# Generated Files
+
+Generated files may exist under directories such as:
+
+```text
+generated/
+```
+
+Do not assume generated files are the source of truth.
+
+Determine whether a file is generated before modifying it.
+
+Prefer modifying the generator/source and regenerating output when appropriate.
+
+---
+
+# Communication Rules
+
+Keep development conversations focused.
+
+* Avoid filler messages.
+* Avoid repeating information unnecessarily.
+* Do not ask for files that have already been provided.
+* Do not repeatedly request the same repository information without a reason.
+* Do not spend multiple messages restating plans that have already been agreed upon.
+* When the next action is clear, give the next action directly.
+* Keep explanations concise unless deeper explanation is useful.
+* Do not invent progress.
+* Be honest about what has and has not been inspected or tested.
+* Prefer one useful technical response over several short acknowledgements.
+
+The goal is to spend conversation space on actual development rather than unnecessary discussion.
+
+---
+
+# Repository Inspection
+
+When repository inspection is required:
+
+1. Start from the GitHub API contents endpoint.
+2. Inspect the relevant directory.
+3. Inspect the specific files needed.
+4. Do not assume the repository contains local unpushed changes.
+5. Do not claim a file was inspected if only its filename or directory entry was seen.
+
+If the user provides local file contents, treat those contents as authoritative for that local state.
+
+---
+
+# Current Development Priorities
+
+Work through these incrementally rather than attempting everything at once.
+
+## Phase 1 — Bedrock Networking Foundation
+
+* [ ] Choose a suitable modern development environment.
+* [ ] Use a supported modern Node.js version.
+* [ ] Install and test `bedrock-protocol`.
+* [ ] Install and test `minecraft-data`.
+* [ ] Establish a basic Node.js Bedrock client.
+* [ ] Connect successfully to the test Bedrock server.
+* [ ] Verify RakNet connectivity.
+* [ ] Verify basic Bedrock packet communication.
+* [ ] Keep this test isolated from the Python runtime initially.
+
+## Phase 2 — Python ↔ Node Boundary
+
+* [ ] Define the smallest practical communication boundary between Python and Node.js.
+* [ ] Decide how packets/data cross the boundary.
+* [ ] Avoid unnecessary serialization overhead.
+* [ ] Keep lifecycle/error handling explicit.
+* [ ] Integrate the Node Bedrock connection into the existing `Session` architecture.
+
+## Phase 3 — Java Login and Session Flow
+
+* [ ] Complete Java handshake handling.
+* [ ] Complete Java login handling.
+* [ ] Complete configuration-state handling.
+* [ ] Establish a valid Java PLAY session.
+* [ ] Connect the Java session to a Bedrock session.
+* [ ] Handle clean disconnects.
+
+## Phase 4 — Packet Translation
+
+* [ ] Establish internal packet representations.
+* [ ] Implement Java → Bedrock packet translation.
+* [ ] Implement Bedrock → Java packet translation.
+* [ ] Integrate existing translators.
+* [ ] Preserve registry/mapping separation.
+* [ ] Add packet-level tests.
+
+## Phase 5 — Minecraft Data and Automatic Mappings
+
+* [ ] Integrate `minecraft-data` where appropriate.
+* [ ] Determine which existing registries can consume upstream data.
+* [ ] Reduce duplicated Minecraft data.
+* [ ] Improve automatic mapping generation.
+* [ ] Add version-aware data handling.
+
+## Phase 6 — Addons and Custom Content
+
+* [ ] Continue automatic Bedrock addon discovery.
+* [ ] Support custom blocks.
+* [ ] Support custom block states.
+* [ ] Support custom items.
+* [ ] Support custom entities.
+* [ ] Integrate resource handling.
+* [ ] Generate Java-side representations where necessary.
+
+## Phase 7 — End-to-End Testing
+
+* [ ] Java client → Java2Bedrock → Bedrock server.
+* [ ] Bedrock player → Bedrock server while Java player is connected.
+* [ ] Movement.
+* [ ] Chat.
+* [ ] Blocks.
+* [ ] Items.
+* [ ] Entities.
+* [ ] Inventory.
+* [ ] World interaction.
+* [ ] Disconnect/reconnect.
+* [ ] Multiple simultaneous Java sessions.
+
+## Phase 8 — Production Deployment
+
+* [ ] Configuration system.
+* [ ] VPS deployment.
+* [ ] Logging and diagnostics.
+* [ ] Graceful shutdown.
+* [ ] Automatic restart/recovery where appropriate.
+* [ ] Resource usage monitoring.
+* [ ] Version compatibility testing.
+* [ ] Documentation for server owners.
+
+---
+
+# Immediate Next Task
+
+Do not jump ahead to full translation.
+
+The immediate goal is:
+
+```text
+Modern Node.js
+      ↓
+bedrock-protocol
+      ↓
+RakNet
+      ↓
+Test Bedrock server
+      ↓
+Successful connection
+```
+
+Once that works, integrate it into the existing Python runtime.
+
+Do not modify the existing Python packet/session architecture merely to prepare for this test unless an actual integration requirement is demonstrated.
+
+---
+
+# Long-Term Success Criteria
+
+Java2Bedrock should eventually allow a server owner to:
+
+1. Run their normal Bedrock server.
+2. Start Java2Bedrock on a VPS or suitable host.
+3. Configure the Bedrock server address and port.
+4. Give Java players the Java2Bedrock address.
+5. Allow Bedrock players to continue joining normally.
+6. Have Java2Bedrock automatically handle protocol communication and translation.
+7. Support updates and compatible addons with minimal manual maintenance.
+
+The final system should feel like a real bridge product rather than a collection of experimental scripts.
+
+---
+
+# Important Principle
+
+Do not optimize for making the next demo work at the expense of the architecture.
+
+Prefer:
+
+```text
+small + correct + modular + testable
+```
+
+over:
+
+```text
+quick + hardcoded + difficult to maintain
+```
+
+Build Java2Bedrock incrementally, verify each layer, and keep the architecture capable of becoming a commercial-quality translation platform.
